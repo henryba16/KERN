@@ -702,6 +702,7 @@ a.historyName:hover {
 .box p.identityHandle {
     font-size: 1.35rem;
     font-weight: 700;
+    line-height: 1.2;
     color: var(--text-main);
     margin-bottom: 0;
 }
