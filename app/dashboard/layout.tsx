@@ -1,5 +1,7 @@
 import styles from "./dashboard.module.css";
 import Link from "next/link";
+import SidebarNav from "./SidebarNav";
+import UserButton from "./UserButton";
 
 export default function DashboardLayout({
     children,
@@ -14,19 +16,13 @@ export default function DashboardLayout({
                     <span>KERN TERMINAL</span>
                 </Link>
 
-                <button>
-                    User
-                </button>
+                <UserButton />
             </header>
 
             <div className={styles.body}>
 
                 <aside className={styles.sidebar}>
-                    <nav>
-                        <Link href="/dashboard">Dashboard</Link>
-                        <Link href="/dashboard/team">Team</Link>
-                        <Link href="/dashboard/verify">Verify CF</Link>
-                    </nav>
+                    <SidebarNav />
                 </aside>
 
                 <main className={styles.content}>

@@ -2,6 +2,7 @@
 import Navbar from "@/components/Navbar";
 import { createClient } from "@/lib/supabase/client";
 
+
 export default function SignIn() {
     async function signInWithDiscord() {
         const supabase = createClient();
@@ -22,11 +23,14 @@ export default function SignIn() {
         <>
             <Navbar />
             <main>
-                <h2>Xin chào!</h2>
-                <p>This is my first website.</p>
+                <h2>KERN Terminal</h2>
+                <p>
+                    Your competitive programming HQ — team, Codeforces,
+                    and Discord in one place.
+                </p>
 
                 <button onClick={signInWithDiscord}>
-                    Sigin with Discord
+                    Sign in with Discord
                 </button>
             </main>
         </>
