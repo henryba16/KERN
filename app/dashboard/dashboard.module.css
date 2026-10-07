@@ -195,7 +195,7 @@
     }
 }
 
-.box {
+:is(.box, .boxWide) {
     min-width: 0;
     max-width: 620px;
     padding: 24px;
@@ -219,7 +219,7 @@
     grid-column: 1 / -1;
 }
 
-.box ol {
+:is(.box, .boxWide) ol {
     margin: 0 0 16px 20px;
     display: grid;
     gap: 6px;
@@ -232,15 +232,15 @@
    form/button/input styles target the centered auth card and go
    full-width with large gaps — too big and long here. */
 
-.box h2 {
+:is(.box, .boxWide) h2 {
     margin-bottom: 12px;
 }
 
-.box p {
+:is(.box, .boxWide) p {
     margin-bottom: 12px;
 }
 
-.box > :last-child {
+:is(.box, .boxWide) > :last-child {
     margin-bottom: 0;
 }
 
@@ -257,7 +257,7 @@
     text-decoration: none;
 }
 
-.box form {
+:is(.box, .boxWide) form {
     gap: 12px;
     margin-bottom: 12px;
 }
@@ -267,24 +267,24 @@
     margin-bottom: 0;
 }
 
-.box form:has(input) {
+:is(.box, .boxWide) form:has(input) {
     display: flex;
     align-items: center;
 }
 
-.box form input {
+:is(.box, .boxWide) form input {
     flex: 1;
     min-width: 0;
 }
 
-.box form button:not(.dangerGhost) {
+:is(.box, .boxWide) form button:not(.dangerGhost) {
     width: auto;
     white-space: nowrap;
     flex-shrink: 0;
 }
 
 @media (max-width: 480px) {
-    .box form:has(input) {
+    :is(.box, .boxWide) form:has(input) {
         flex-direction: column;
         align-items: stretch;
     }
@@ -403,7 +403,7 @@
     padding-top: 16px;
 }
 
-.box p.historyTitle {
+:is(.box, .boxWide) p.historyTitle {
     font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.12em;
@@ -475,7 +475,7 @@ a.historyName:hover {
     margin-bottom: 16px;
 }
 
-.box p.statValue {
+:is(.box, .boxWide) p.statValue {
     font-family: var(--font-geist-mono), ui-monospace, monospace;
     font-size: 1.75rem;
     font-weight: 700;
@@ -483,7 +483,7 @@ a.historyName:hover {
     margin-bottom: 2px;
 }
 
-.box p.statLabel {
+:is(.box, .boxWide) p.statLabel {
     font-size: 0.8rem;
     color: var(--text-muted);
     margin-bottom: 0;
@@ -594,7 +594,7 @@ a.historyName:hover {
     transform: translate(-100%, calc(-100% - 12px));
 }
 
-.box p.graphTipHead {
+:is(.box, .boxWide) p.graphTipHead {
     font-family: var(--font-geist-mono), ui-monospace, monospace;
     font-size: 0.85rem;
     font-weight: 700;
@@ -602,17 +602,17 @@ a.historyName:hover {
     margin-bottom: 4px;
 }
 
-.box p.graphTipRow {
+:is(.box, .boxWide) p.graphTipRow {
     font-size: 0.8rem;
     color: var(--text-muted);
     margin-bottom: 2px;
 }
 
-.box p.graphTipRow:last-child {
+:is(.box, .boxWide) p.graphTipRow:last-child {
     margin-bottom: 0;
 }
 
-.box p.heatTipDate {
+:is(.box, .boxWide) p.heatTipDate {
     font-family: var(--font-geist-mono), ui-monospace, monospace;
     font-size: 0.85rem;
     font-weight: 700;
@@ -620,7 +620,7 @@ a.historyName:hover {
     margin-bottom: 2px;
 }
 
-.box p.heatTipCount {
+:is(.box, .boxWide) p.heatTipCount {
     font-size: 0.75rem;
     color: var(--text-muted);
     margin-bottom: 0;
@@ -699,7 +699,7 @@ a.historyName:hover {
     }
 }
 
-.box p.identityHandle {
+:is(.box, .boxWide) p.identityHandle {
     font-size: 1.35rem;
     font-weight: 700;
     line-height: 1.2;
@@ -720,7 +720,7 @@ a.historyName:hover {
     white-space: nowrap;
 }
 
-.box p.rankTag {
+:is(.box, .boxWide) p.rankTag {
     font-size: 0.9rem;
     font-weight: 500;
     margin-bottom: 0;
