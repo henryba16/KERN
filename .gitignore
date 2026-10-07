@@ -41,6 +41,9 @@ yarn-error.log*
 next-env.d.ts
 .vibecode-backup*/
 
+# local helper scripts - not part of the app, do not commit
+/scripts/
+
 # harness logs - local-only, do not commit
 .vc-orphaned-dirs.log
 
