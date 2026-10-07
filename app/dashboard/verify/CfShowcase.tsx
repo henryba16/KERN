@@ -53,30 +53,34 @@ export default async function CfShowcase({
 
     return (
         <section className={styles.boxWide}>
-            <div className={styles.heroRow}>
-                <div className={styles.identityRow}>
-                    <AvatarImage
-                        src={avatarUrl ?? info?.avatar ?? ""}
-                        handle={handle}
-                    />
-                    <div className={styles.identityText}>
-                        <p className={styles.identityHandle}>{handle}</p>
-                        <span className={styles.pill}>Verified</span>
-                    </div>
+            <div className={styles.identityRow}>
+                <AvatarImage
+                    src={avatarUrl ?? info?.avatar ?? ""}
+                    handle={handle}
+                />
+                <div className={styles.identityText}>
+                    <p className={styles.identityHandle}>{handle}</p>
+                    <span className={styles.pill}>Verified</span>
                 </div>
-                {info?.rating != null ? (
-                    <div className={styles.heroRating}>
-                        <p className={styles.ratingBig}>{info.rating}</p>
-                        {info.rank ? (
-                            <p
-                                className={`${styles.rankTag} ${styles[rankClass]}`}
+            </div>
+            {info?.rating != null ? (
+                <div className={styles.factList}>
+                    <div className={styles.factRow}>
+                        <span className={styles.factLabel}>Rating</span>
+                        <span className={styles.factValue}>{info.rating}</span>
+                    </div>
+                    {info.rank ? (
+                        <div className={styles.factRow}>
+                            <span className={styles.factLabel}>Rank</span>
+                            <span
+                                className={`${styles.factValueRank} ${styles[rankClass]}`}
                             >
                                 {info.rank}
-                            </p>
-                        ) : null}
-                    </div>
-                ) : null}
-            </div>
+                            </span>
+                        </div>
+                    ) : null}
+                </div>
+            ) : null}
             {info?.rating == null ? (
                 <p>Stats unavailable — Codeforces is unreachable.</p>
             ) : null}

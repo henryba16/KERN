@@ -320,31 +320,44 @@
 
 .identityText {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 2px;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
     min-width: 0;
 }
 
-.heroRow {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
+.factList {
+    display: grid;
+    gap: 6px;
     margin-bottom: 16px;
 }
 
-.heroRow .identityRow {
-    margin-bottom: 0;
+.factRow {
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
 }
 
-.heroRating {
-    text-align: right;
+.factLabel {
+    width: 56px;
+    flex-shrink: 0;
+    font-size: 0.8rem;
+    color: var(--text-muted);
 }
 
-.heroRating p {
-    margin-bottom: 0;
+.factValue {
+    font-family: var(--font-geist-mono), ui-monospace, monospace;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-main);
+    font-variant-numeric: tabular-nums;
+}
+
+.factValueRank {
+    font-family: var(--font-geist-mono), ui-monospace, monospace;
+    font-size: 1.25rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
 }
 
 .identityAvatar {
@@ -687,8 +700,8 @@ a.historyName:hover {
 }
 
 .box p.identityHandle {
-    font-size: 1.1rem;
-    font-weight: 600;
+    font-size: 1.35rem;
+    font-weight: 700;
     color: var(--text-main);
     margin-bottom: 0;
 }
@@ -704,15 +717,6 @@ a.historyName:hover {
     background: rgba(46, 160, 90, 0.15);
     border: 1px solid rgba(46, 160, 90, 0.4);
     white-space: nowrap;
-}
-
-.box p.ratingBig {
-    font-family: var(--font-geist-mono), ui-monospace, monospace;
-    font-size: 2rem;
-    font-weight: 700;
-    line-height: 1;
-    color: var(--text-main);
-    margin-bottom: 4px;
 }
 
 .box p.rankTag {
