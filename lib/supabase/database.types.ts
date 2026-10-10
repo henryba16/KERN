@@ -37,6 +37,68 @@ export interface Database {
                 };
                 Relationships: [];
             };
+            teams: {
+                Row: {
+                    id: string;
+                    name: string;
+                    owner_id: string;
+                    invite_code: string;
+                    created_at: string;
+                };
+                Insert: {
+                    id?: string;
+                    name: string;
+                    owner_id: string;
+                    invite_code: string;
+                    created_at?: string;
+                };
+                Update: {
+                    name?: string;
+                    invite_code?: string;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: string;
+                        columns: ["owner_id"];
+                        isOneToOne: false;
+                        referencedRelation: "users";
+                        referencedColumns: ["id"];
+                    },
+                ];
+            };
+            team_members: {
+                Row: {
+                    team_id: string;
+                    user_id: string;
+                    role: string;
+                    joined_at: string;
+                };
+                Insert: {
+                    team_id: string;
+                    user_id: string;
+                    role?: string;
+                    joined_at?: string;
+                };
+                Update: {
+                    role?: string;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: string;
+                        columns: ["team_id"];
+                        isOneToOne: false;
+                        referencedRelation: "teams";
+                        referencedColumns: ["id"];
+                    },
+                    {
+                        foreignKeyName: string;
+                        columns: ["user_id"];
+                        isOneToOne: false;
+                        referencedRelation: "users";
+                        referencedColumns: ["id"];
+                    },
+                ];
+            };
         };
         Views: {
             [_ in never]: never;
