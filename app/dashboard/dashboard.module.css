@@ -147,7 +147,7 @@
     align-self: stretch;
     justify-self: stretch;
     width: auto;
-    max-width: none;
+    max-width: 1080px;
     margin: 0;
     padding: 32px;
     background: transparent;
@@ -156,8 +156,17 @@
     box-shadow: none;
     display: grid;
     gap: 20px;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    /* Explicit single column that pairs into two on wide screens.
+       auto-fit+minmax kept pushing cards to opposite corners on very
+       wide monitors (empty tracks not collapsing as intended). */
+    grid-template-columns: minmax(0, 1fr);
     align-content: start;
+}
+
+@media (min-width: 900px) {
+    .content {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 .content h2 {
@@ -768,6 +777,164 @@ a.historyName:hover {
 .cardHead h2 {
     margin-bottom: 0;
     white-space: nowrap;
+}
+
+/* Long team names (up to 40 chars, incl. Vietnamese) must wrap inside
+   the head instead of overflowing into the neighbouring card. */
+.cardHead h2.teamTitle {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    min-width: 0;
+    font-size: 1.2rem;
+}
+
+.rosterRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border-color);
+    min-width: 0;
+}
+
+.rosterRow:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.rosterRow:first-child {
+    padding-top: 0;
+}
+
+.rosterWho {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-width: 0;
+}
+
+.rosterName {
+    font-weight: 600;
+    color: var(--text-main);
+    overflow-wrap: anywhere;
+}
+
+.rosterYou {
+    margin-left: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--primary-color);
+}
+
+.roleTag {
+    flex-shrink: 0;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 2px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.roleOwner {
+    color: var(--primary-color);
+    background: rgba(90, 155, 255, 0.15);
+    border: 1px solid var(--primary-color);
+}
+
+.roleMember {
+    color: var(--text-muted);
+    border: 1px solid var(--border-color);
+}
+
+.headerUser {
+    justify-self: end;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.notifDot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--primary-color);
+    color: #061326;
+    font-size: 0.72rem;
+    font-weight: 700;
+    font-family: var(--font-geist-mono), ui-monospace, monospace;
+    text-decoration: none;
+    line-height: 1;
+}
+
+.notifDot:hover {
+    text-decoration: none;
+    filter: brightness(1.1);
+}
+
+.standingsHead {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.standingsRow {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr) auto auto;
+    gap: 12px;
+    align-items: baseline;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border-color);
+    min-width: 0;
+}
+
+.standingsRow:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.standingsRowSelf {
+    /* Own team highlighted with a tinted edge, not a full card. */
+    box-shadow: inset 3px 0 0 var(--primary-color);
+    padding-left: 10px;
+}
+
+.standingsRank {
+    font-family: var(--font-geist-mono), ui-monospace, monospace;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.standingsName {
+    font-weight: 600;
+    color: var(--text-main);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+}
+
+.standingsAvg {
+    font-family: var(--font-geist-mono), ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+}
+
+.standingsCount {
+    font-size: 0.8rem;
+    color: var(--text-muted);
 }
 
 .dangerGhost {

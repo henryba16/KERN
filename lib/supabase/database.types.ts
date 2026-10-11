@@ -12,6 +12,7 @@ export interface Database {
                     cf_handle: string | null;
                     cf_verified: boolean;
                     cf_verify_token: string | null;
+                    cf_last_seen_rating_at: string | null;
                     created_at: string;
                     updated_at: string;
                 };
@@ -23,6 +24,7 @@ export interface Database {
                     cf_handle?: string | null;
                     cf_verified?: boolean;
                     cf_verify_token?: string | null;
+                    cf_last_seen_rating_at?: string | null;
                     created_at?: string;
                     updated_at?: string;
                 };
@@ -33,6 +35,7 @@ export interface Database {
                     cf_handle?: string | null;
                     cf_verified?: boolean;
                     cf_verify_token?: string | null;
+                    cf_last_seen_rating_at?: string | null;
                     updated_at?: string;
                 };
                 Relationships: [];
@@ -101,7 +104,24 @@ export interface Database {
             };
         };
         Views: {
-            [_ in never]: never;
+            team_profiles: {
+                Row: {
+                    id: string;
+                    discord_name: string | null;
+                    cf_handle: string | null;
+                    cf_verified: boolean;
+                };
+                Relationships: [];
+            };
+            team_member_handles: {
+                Row: {
+                    team_id: string;
+                    user_id: string;
+                    cf_handle: string | null;
+                    cf_verified: boolean;
+                };
+                Relationships: [];
+            };
         };
         Functions: {
             [_ in never]: never;

@@ -2,7 +2,7 @@
 
 - **Date**: 03-10-26
 - **Complexity**: SIMPLE (one-session: one page + two routes + one migration + one lib module)
-- **Status**: 🔨 CODE DONE (code written 03-10-26; DB apply + service key + manual flow pending user)
+- - **Status**: ? OBSOLETE (superseded by phase3-cf-verify_07-10-26 laptop implementation; audit 11-10-26)
 
 > **Execution note (03-10-26):** plan said probe with `henryba16`, but that handle does not exist on Codeforces (API returns FAILED). Probed `tourist` instead — success shape confirmed (`organization` field present). Developer must use their real current CF handle in the manual test.
 

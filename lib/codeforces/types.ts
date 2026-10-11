@@ -70,3 +70,24 @@ interface CFStatusFailure {
 }
 
 export type CFStatusResponse = CFStatusSuccess | CFStatusFailure;
+
+export interface CFContest {
+    id: number;
+    name: string;
+    type: string;
+    phase: string;
+    startTimeSeconds: number;
+    durationSeconds: number;
+}
+
+interface CFContestSuccess {
+    status: "OK";
+    result: CFContest[];
+}
+
+interface CFContestFailure {
+    status: "FAILED";
+    comment?: string;
+}
+
+export type CFContestResponse = CFContestSuccess | CFContestFailure;

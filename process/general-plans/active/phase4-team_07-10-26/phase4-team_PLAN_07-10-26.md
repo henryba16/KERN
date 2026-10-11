@@ -225,11 +225,21 @@ create policy "members_owner_delete" on public.team_members
 
 ## 13. Phased Delivery Plan
 
-- **Current status**: Phases 1–3 ✅ VERIFIED. Phase 4 ⏳ PLANNED.
-- RFC-001 ✅ VERIFIED → RFC-002 🔨 CODE DONE → RFC-003 ⏳, strict order.
+- **Current status**: Phases 1–3 ✅ VERIFIED. Phase 4 🧪 IN PROGRESS.
+- RFC-001 ✅ VERIFIED → RFC-002 🔨 CODE DONE (join path UNTESTED) → RFC-003 🔨 CODE DONE (pending user gates), strict order.
 - Update 07-10-26: RFC-001 implemented (`0003_teams.sql` + types), `tsc`
   clean. No collisions found in Stage 0. Awaiting user to apply migration
   + run matrix.
+- Update 11-10-26 (autopilot): RFC-003 implemented — `leaveTeam` +
+  `regenerateCode` actions, `TeamButtons` client, roster via new
+  `team_profiles` view (`0004_team_profiles.sql` — DEVIATION: users RLS is
+  owner-only, so teammates cannot read each other's rows; view exposes
+  only id/discord_name/cf_handle/cf_verified to callers sharing a team,
+  plus `REVOKE CREATE ON SCHEMA public` hardening). vc-predict simple
+  review: CAUTION → 3 findings fixed (duplicate card heading, regen
+  success feedback, schema CREATE hardening). Gates green: `tsc`,
+  `eslint` (4 files), `npm run build`. **User gates pending: apply
+  0004 in SQL editor; RFC-002 join test; RFC-003 lifecycle test.**
 
 ## 15. RFCs
 

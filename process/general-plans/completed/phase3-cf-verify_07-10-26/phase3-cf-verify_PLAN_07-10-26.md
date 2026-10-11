@@ -8,7 +8,7 @@
 
 Phase 2 gave every user a DB row. Phase 3 links their competitive-programming identity: user enters a CF handle, KERN issues a one-time token, user pastes it into their Codeforces `lastName` field, KERN reads it back via the public `user.info` API and flips `cf_verified`. No API keys needed — `user.info` is an anonymous GET.
 
-**Status**: ⏳ PLANNED
+**Status**: ? VERIFIED (per handoff 07-10-26; audit 11-10-26)
 
 ## Quick Links
 

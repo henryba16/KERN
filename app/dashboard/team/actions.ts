@@ -84,6 +84,88 @@ export async function createTeam(
     return { ok: false, message: "Could not save. Try again." };
 }
 
+export async function leaveTeam(): Promise<ActionResult> {
+    const supabase = await createClient();
+    const {
+        data: { user },
+    } = await supabase.auth.getUser();
+    if (!user) return { ok: false, message: "You are signed out." };
+
+    const teamId = await ownTeamId(supabase, user.id);
+    if (!teamId) {
+        return { ok: false, message: "You are not in a team." };
+    }
+
+    // MVP: the owner cannot leave yet (no hand-off/disband). Blocking
+    // avoids an ownerless team with no one able to manage the invite code.
+    const { data: team } = await supabase
+        .from("teams")
+        .select("name, owner_id")
+        .eq("id", teamId)
+        .maybeSingle();
+    if (team?.owner_id === user.id) {
+        return {
+            ok: false,
+            message:
+                "Owners cannot leave their team yet. Disband/hand-off arrives later.",
+        };
+    }
+
+    const { error } = await supabase
+        .from("team_members")
+        .delete()
+        .eq("team_id", teamId)
+        .eq("user_id", user.id);
+    if (error) {
+        console.error("leaveTeam error:", error.message);
+        return { ok: false, message: "Could not leave. Try again." };
+    }
+
+    revalidatePath(PATH);
+    return { ok: true, message: `You left "${team?.name ?? "the team"}".` };
+}
+
+export async function regenerateCode(): Promise<ActionResult> {
+    const supabase = await createClient();
+    const {
+        data: { user },
+    } = await supabase.auth.getUser();
+    if (!user) return { ok: false, message: "You are signed out." };
+
+    const teamId = await ownTeamId(supabase, user.id);
+    if (!teamId) return { ok: false, message: "You are not in a team." };
+
+    const { data: team } = await supabase
+        .from("teams")
+        .select("owner_id")
+        .eq("id", teamId)
+        .maybeSingle();
+    if (team?.owner_id !== user.id) {
+        return {
+            ok: false,
+            message: "Only the owner can regenerate the invite code.",
+        };
+    }
+
+    for (let attempt = 0; attempt < 5; attempt++) {
+        const { error } = await supabase
+            .from("teams")
+            .update({ invite_code: newInviteCode() })
+            .eq("id", teamId);
+        if (error) {
+            // Unique-violation on invite_code → retry with a fresh code.
+            if (error.code === "23505" && attempt < 4) continue;
+            console.error("regenerateCode error:", error.message);
+            return { ok: false, message: "Could not save. Try again." };
+        }
+
+        revalidatePath(PATH);
+        return { ok: true, message: "New invite code generated." };
+    }
+
+    return { ok: false, message: "Could not save. Try again." };
+}
+
 export async function joinTeam(
     _prev: ActionResult,
     formData: FormData

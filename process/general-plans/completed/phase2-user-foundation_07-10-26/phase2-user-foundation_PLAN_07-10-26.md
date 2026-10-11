@@ -8,7 +8,7 @@
 
 Phase 1 (Discord OAuth → Supabase session → dashboard) is done and green. Phase 2 turns the anonymous session into a real KERN user: a `users` row keyed to `auth.users.id`, written at login, readable only by its owner, and displayed on `/dashboard/profile` instead of placeholder copy.
 
-**Status**: ⏳ PLANNED
+**Status**: ? VERIFIED (per handoff 07-10-26; audit 11-10-26)
 
 ## Quick Links
 
