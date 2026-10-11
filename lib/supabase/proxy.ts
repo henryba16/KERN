@@ -29,10 +29,15 @@ export async function updateSession(request: NextRequest) {
         }
     );
 
-    // getUser() refreshes the session when the access token expired.
     const {
         data: { user },
     } = await supabase.auth.getUser();
 
-    return { response: supabaseResponse, user };
+    if (!user && request.nextUrl.pathname.startsWith("/dashboard")) {
+        const url = request.nextUrl.clone();
+        url.pathname = "/";
+        return NextResponse.redirect(url);
+    }
+
+    return supabaseResponse;
 }

@@ -18,6 +18,15 @@
     padding: 0;
 }
 
+:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+::selection {
+    background: rgba(90, 155, 255, 0.3);
+}
+
 body {
     font-family: var(--font-geist-sans), 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     background: radial-gradient(1200px 600px at 50% -10%, rgba(90, 155, 255, 0.12), transparent 60%), var(--bg-color);

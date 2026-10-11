@@ -41,14 +41,18 @@ yarn-error.log*
 next-env.d.ts
 .vibecode-backup*/
 
+# local helper scripts - not part of the app, do not commit
+/scripts/
+
 # harness logs - local-only, do not commit
 .vc-orphaned-dirs.log
 
 # harness: local-only, never push to GitHub (working locally, prod pushes only)
+# NOTE: /process/ was un-ignored 07-10-26 for the permanent laptop transfer —
+# plans and context are project knowledge and must survive clones.
 /.claude/
 /.codex/
 /.agents/
-/process/
 .vc-installed-files
 .vc-version
 
