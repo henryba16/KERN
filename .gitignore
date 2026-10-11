@@ -51,3 +51,6 @@ next-env.d.ts
 /process/
 .vc-installed-files
 .vc-version
+
+# supabase migrations: local-only, applied by hand in dashboard SQL editor
+/supabase

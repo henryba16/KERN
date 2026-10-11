@@ -11,9 +11,9 @@
 .header {
     height: 72px;
     flex-shrink: 0;
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    justify-content: space-between;
     padding: 0 32px;
     border-bottom: 1px solid var(--border-color);
     background-color: #0c1528;
@@ -29,28 +29,52 @@
     text-decoration: none;
 }
 
-.header span {
+.header .terminal {
+    justify-self: start;
     font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.12em;
     color: var(--text-muted);
 }
 
-.header button {
-    width: auto;
-    padding: 8px 14px;
-    border: none;
-    border-radius: 8px;
-    background: var(--primary-color);
-    color: #061326;
+.header .welcome {
+    justify-self: center;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.95rem;
     font-weight: 600;
-    font-family: inherit;
-    cursor: pointer;
-    transition: background-color 0.2s ease;
+    color: var(--text-main);
 }
 
-.header button:hover {
-    background: var(--primary-hover);
+.header .userButton {
+    justify-self: end;
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--primary-color);
+    color: #061326;
+    font-size: 0.85rem;
+    font-weight: 700;
+    font-family: inherit;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.header .userButton:hover {
+    color: #061326;
+    transform: scale(1.05);
+    box-shadow: 0 0 0 3px rgba(90, 155, 255, 0.25);
+}
+
+.header .userAvatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 /* Body (sidebar + content row) */
@@ -135,6 +159,19 @@
         flex-direction: column;
     }
 
+    .header {
+        grid-template-columns: 1fr auto;
+        padding: 0 20px;
+    }
+
+    .header .terminal {
+        display: none;
+    }
+
+    .header .welcome {
+        justify-self: start;
+    }
+
     .sidebar {
         width: 100%;
         padding: 12px 16px;
@@ -165,28 +202,6 @@
     box-shadow: var(--shadow);
 }
 
-.profileCard {
-    min-width: 0;
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding: 20px 24px;
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius);
-    background: var(--card-bg);
-    box-shadow: var(--shadow);
-    text-decoration: none;
-    text-align: left;
-    color: inherit;
-    transition: border-color 0.2s ease, transform 0.15s ease;
-}
-
-.profileCard:hover {
-    text-decoration: none;
-    border-color: var(--primary-color);
-    transform: translateY(-1px);
-}
-
 .avatar {
     width: 44px;
     height: 44px;
@@ -198,34 +213,22 @@
     color: #061326;
     font-weight: 700;
     font-size: 1.1rem;
+    overflow: hidden;
 }
 
-.profileText {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    min-width: 0;
+.avatarImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
-.profileTitle {
-    font-weight: 600;
-    font-size: 1rem;
-    color: var(--text-main);
-}
-
-.profileSub {
-    font-size: 0.85rem;
-    color: var(--text-muted);
-}
-
-.profileArrow {
-    margin-left: auto;
-    flex-shrink: 0;
-    color: var(--text-muted);
-    transition: color 0.2s ease, transform 0.2s ease;
-}
-
-.profileCard:hover .profileArrow {
+.verifiedBadge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: rgba(90, 155, 255, 0.15);
+    border: 1px solid var(--primary-color);
     color: var(--primary-color);
-    transform: translateX(2px);
+    font-size: 0.8rem;
+    font-weight: 600;
 }
